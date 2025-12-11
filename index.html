@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Pink-Blue Mobile Coding Quiz Game</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffb6d5, #bfe7ff);
+            overflow: hidden;
+        }
+        .container {
+            width: 95%;
+            max-width: 480px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        h2, p {
+            margin: 12px 0;
+            font-size: 1.2rem;
+            color: #222;
+        }
+        .btn-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        button {
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: none;
+            background: #e9eaff;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background: #d0d0ff;
+        }
+        small {
+            display: block;
+            margin-top: 10px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+const app = document.getElementById('app');
+function render(html){ app.innerHTML = html; }
+function startOver(){ welcomeScreen(); }
+
+/* Screens */
+function welcomeScreen(){
+    render(`
+        <h2>welcome unknown</h2>
+        <div class="btn-row">
+            <button onclick="foodQuestion()">begin game</button>
+        </div>
+    `);
+}
+
+function foodQuestion(){
+    render(`
+        <h2>Choose one</h2>
+        <div class="btn-row">
+            <button onclick="goodJobYum()">chicken nuggets</button>
+            <button onclick="goodJobYum()">lemon lime chicken wings</button>
+        </div>
+    `);
+}
+
+function goodJobYum(){
+    render(`
+        <h2>GOOD JOB YUM</h2>
+        <div class="btn-row">
+            <button onclick="musicQuestion()">continue</button>
+        </div>
+    `);
+}
+
+function musicQuestion(){
+    render(`
+        <h2>remember what was the first music u send me</h2>
+        <div class="btn-row">
+            <button onclick="correctMusic()">diet mountain dew</button>
+            <button onclick="startOver()">message man</button>
+        </div>
+    `);
+}
+
+function correctMusic(){
+    render(`
+        <h2>GOOD JOB HEHE</h2>
+        <div class="btn-row">
+            <button onclick="favQuestion()">continue</button>
+        </div>
+    `);
+}
+
+function favQuestion(){
+    render(`
+        <h2>what is ur fav?</h2>
+        <div class="btn-row">
+            <button onclick="cakeIceNext()">cake pop</button>
+            <button onclick="cakeIceNext()">ice cream</button>
+            <button onclick="strawberryPath()">strawberry :)</button>
+        </div>
+    `);
+}
+
+function strawberryPath(){
+    render(`
+        <h2>awh you choose this thank you ❤️</h2>
+        <p>also wanna know a secret?</p>
+        <div class="btn-row">
+            <button onclick="loveMessage()">yes</button>
+            <button onclick="favQuestion()">no</button>
+        </div>
+    `);
+}
+
+function loveMessage(){
+    render(`
+        <p>You know I’ve always loved you and cared about you. Even after everything that happened, my heart is still yours. I meant it when I promised you that I’ll always love you and be here for you because you’re the only one I want. I’ve already forgiven you and I'll wait for you until you’re ready to start again because I truly want that with you and the past is the past. You and I can fix things and grow from it and also learn from it and I understand how you feel and it’s okay because you’re strong my strong girl. Whenever you’re ready or when I see you healing and feeling sure again we can find our way back to each other. It's your choice my hun and I’ll respect whatever you decide.</p>
+        <div class="btn-row">
+            <button onclick="favQuestion()">go back to selections</button>
+        </div>
+    `);
+}
+
+function cakeIceNext(){
+    render(`
+        <h2>2 more left</h2>
+        <div class="btn-row">
+            <button onclick="favPart()">continue</button>
+        </div>
+    `);
+}
+
+function favPart(){
+    render(`
+        <h2>guess my fav part about you</h2>
+        <div class="btn-row">
+            <button onclick="wrongFavPart()">ur laugh</button>
+            <button onclick="wrongFavPart()">ur smile</button>
+            <button onclick="rightFavPart()">everything</button>
+        </div>
+    `);
+}
+
+function wrongFavPart(){
+    render(`
+        <h2>no silly is everything</h2>
+        <div class="btn-row">
+            <button onclick="favQuestion()">go back to select</button>
+        </div>
+    `);
+}
+
+function rightFavPart(){
+    render(`
+        <h2>yes you are right good job</h2>
+        <div class="btn-row">
+            <button onclick="lastMessage()">continue</button>
+        </div>
+    `);
+}
+
+function lastMessage(){
+    render(`
+        <p>well this is the last one and hope you saw the strawberry one but this was made for my beautiful girl shaniya or my pookie and it was sad and happy when i was making this for you so i hope u loved it and i ain't good with this but is something i could do for you and i tried my best</p>
+        <div class="btn-row">
+            <button onclick="heartQuestion()">continue</button>
+        </div>
+    `);
+}
+
+function heartQuestion(){
+    render(`
+        <h2>what do you think my heart wants?</h2>
+        <div class="btn-row">
+            <button onclick="heartWrong()">nothing</button>
+            <button onclick="heartWrong()">to move on</button>
+            <button onclick="heartRight()">to try again one day with you</button>
+        </div>
+    `);
+}
+
+function heartWrong(){ favQuestion(); }
+
+function heartRight(){
+    render(`
+        <h2>i hope you feel the same way bc i want too so thank for taking time to try this and i miss u a lot ❤️</h2>
+        <div class="btn-row">
+            <button onclick="startOver()">try again</button>
+            <button onclick="exitGame()">exit</button>
+        </div>
+    `);
+}
+
+function exitGame(){ render(`<h2>Goodbye</h2><small>Thanks for playing.</small>`); }
+
+/* Start game */
+welcomeScreen();
+</script>
+
+</body>
+</html>
